@@ -66,9 +66,10 @@ exports.handler = async (event) => {
     // Call Stripe API
     const stripeResponse = await callStripe(params.toString());
 
-    if (stripeResponse.error) {
-      return {
-        statusCode: 400,
+if (stripeResponse.error) {
+  console.log('STRIPE ERROR:', JSON.stringify(stripeResponse.error));
+  return {
+    statusCode: 400,
         headers: corsHeaders(),
         body: JSON.stringify({ error: stripeResponse.error.message }),
       };
